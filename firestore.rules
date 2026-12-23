@@ -1,0 +1,194 @@
+rules_version = '2';
+
+// Security rules. Health data is sensitive: every user
+// document is private to its owner and validated field by field.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function optString(d, field, max) {
+      return !(field in d) || (d[field] is string && d[field].size() <= max);
+    }
+
+    function optNonEmptyString(d, field, max) {
+      return !(field in d) || (d[field] is string && d[field].size() > 0 && d[field].size() <= max);
+    }
+
+    function optList(d, field, max) {
+      return !(field in d) || (d[field] is list && d[field].size() <= max);
+    }
+
+    function validBarcode(barcode) {
+      return barcode.matches('^[0-9]{8,14}$');
+    }
+
+    function verdicts() {
+      return ['APTO', 'SIN_DATOS', 'PRECAUCION', 'NO_RECOMENDADO'];
+    }
+
+    // ---------- users/{uid} ----------
+    function validUser(d) {
+      return d.keys().hasOnly(['nombre', 'apellidos', 'email', 'fechaNacimiento', 'genero',
+                               'photoURL', 'conditionIds', 'privacyAcceptedAt', 'privacyVersion',
+                               'profileCompleted', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['email', 'conditionIds', 'privacyAcceptedAt', 'privacyVersion',
+                            'profileCompleted', 'createdAt', 'updatedAt'])
+        && d.email is string && d.email.size() <= 254
+        && optNonEmptyString(d, 'nombre', 80)
+        && optNonEmptyString(d, 'apellidos', 120)
+        && (!('fechaNacimiento' in d) || d.fechaNacimiento is timestamp)
+        && (!('genero' in d) || d.genero in ['masculino', 'femenino', 'no_indica'])
+        && optString(d, 'photoURL', 2048)
+        && d.conditionIds is list && d.conditionIds.size() <= 50
+        && d.privacyAcceptedAt is timestamp
+        && d.privacyVersion is string && d.privacyVersion.size() > 0 && d.privacyVersion.size() <= 40
+        && d.profileCompleted is bool
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validUser(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.privacyAcceptedAt == request.time
+        && request.resource.data.email == request.auth.token.email;
+      // The email only follows the account's own (after a change, D-30).
+      allow update: if isOwner(uid)
+        && validUser(request.resource.data)
+        && (request.resource.data.email == resource.data.email
+            || request.resource.data.email == request.auth.token.email)
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // ---------- users/{uid}/history/{barcode} ----------
+      function validHistory(d, barcode) {
+        return d.keys().hasOnly(['barcode', 'productName', 'brand', 'imageUrl', 'nutriScoreGrade',
+                                 'nutriScoreSource', 'globalVerdict', 'verdicts',
+                                 'conditionIdsAtScan', 'scannedAt', 'count'])
+          && d.keys().hasAll(['barcode', 'productName', 'globalVerdict', 'verdicts',
+                              'conditionIdsAtScan', 'scannedAt', 'count'])
+          && validBarcode(barcode) && d.barcode == barcode
+          && d.productName is string && d.productName.size() > 0 && d.productName.size() <= 200
+          && optString(d, 'brand', 200)
+          && optString(d, 'imageUrl', 2048)
+          && (!('nutriScoreGrade' in d) || d.nutriScoreGrade == null
+              || d.nutriScoreGrade in ['a', 'b', 'c', 'd', 'e'])
+          && (!('nutriScoreSource' in d) || d.nutriScoreSource == null
+              || d.nutriScoreSource in ['off', 'calculated'])
+          && d.globalVerdict in verdicts()
+          && d.verdicts is map && d.verdicts.size() <= 60
+          && d.conditionIdsAtScan is list && d.conditionIdsAtScan.size() <= 60
+          && d.scannedAt == request.time
+          && d.count is int;
+      }
+
+      match /history/{barcode} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && validHistory(request.resource.data, barcode)
+          && request.resource.data.count == 1;
+        // A new scan (count + 1), or a re-evaluation after the user completed
+        // the product's data (D-27): only the verdicts change.
+        allow update: if isOwner(uid)
+          && ((validHistory(request.resource.data, barcode)
+               && request.resource.data.count == resource.data.count + 1)
+            || validReevaluation(request.resource.data, resource.data));
+      }
+
+      function validReevaluation(next, prev) {
+        return next.diff(prev).affectedKeys()
+                 .hasOnly(['globalVerdict', 'verdicts', 'conditionIdsAtScan'])
+          && next.globalVerdict in verdicts()
+          && next.verdicts is map && next.verdicts.size() <= 60
+          && next.conditionIdsAtScan is list && next.conditionIdsAtScan.size() <= 60;
+      }
+
+      // ---------- users/{uid}/completions/{barcode}: private, owner only ----------
+      function validCompletion(d, barcode) {
+        return d.keys().hasOnly(['barcode', 'nutriments', 'allergens', 'traces',
+                                 'ingredientsText', 'updatedAt'])
+          && d.keys().hasAll(['barcode', 'nutriments', 'updatedAt'])
+          && validBarcode(barcode) && d.barcode == barcode
+          && d.nutriments is map
+          && d.nutriments.keys().hasOnly(['sugars100g', 'saturatedFat100g', 'salt100g'])
+          && optAmount(d.nutriments, 'sugars100g')
+          && optAmount(d.nutriments, 'saturatedFat100g')
+          && optAmount(d.nutriments, 'salt100g')
+          && optList(d, 'allergens', 20)
+          && optList(d, 'traces', 20)
+          && optString(d, 'ingredientsText', 2000)
+          && d.updatedAt == request.time;
+      }
+
+      function optAmount(m, key) {
+        return !(key in m) || (m[key] is number && m[key] >= 0 && m[key] <= 100);
+      }
+
+      match /completions/{barcode} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validCompletion(request.resource.data, barcode);
+      }
+    }
+
+    // ---------- products/{barcode} (shared cache + user-registered) ----------
+    // Every user's verdicts come from this cache, so only the Cloud Functions
+    // write it (Admin SDK, outside these rules): lookupProduct caches Open
+    // Food Facts copies (D-25) and registerProduct
+    // saves the products users register, once it has checked that Open Food
+    // Facts does not know them (D-28). A client could otherwise publish
+    // made-up nutrition data for everyone.
+    match /products/{barcode} {
+      allow read: if signedIn();
+      allow create, delete: if false;
+
+      // Account deletion (GDPR): the creator removes their id, nothing else.
+      allow update: if signedIn()
+        && resource.data.source == 'user'
+        && resource.data.get('createdBy', null) == request.auth.uid
+        && !('createdBy' in request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['createdBy', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // ---------- foodAlerts/{id}: AESAN food alerts (D-33) ----------
+    // Public information copied by the syncFoodAlerts Cloud Function (Admin
+    // SDK). Every signed-in user reads them; the app decides on the phone
+    // which ones concern each user, so no health data is involved here.
+    match /foodAlerts/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ---------- offMisses/{barcode}: Open Food Facts "not found" notes (D-28) ----------
+    // Written and read only by the Cloud Functions.
+    match /offMisses/{barcode} {
+      allow read, write: if false;
+    }
+
+    // ---------- read-only catalog (written by scripts/seed.ts with the Admin SDK) ----------
+    match /conditions/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /rules/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /recommendations/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}

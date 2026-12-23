@@ -1,0 +1,20 @@
+# (2) Intento de registro declinando la política: la cuenta no se crea.
+appId: com.nutricion.app
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/register-form.yaml
+- scrollUntilVisible:
+    element:
+      id: btn-privacy-decline
+- tapOn:
+    id: btn-privacy-decline
+- assertVisible:
+    id: dialog-decline
+- tapOn:
+    id: btn-decline-confirm
+- extendedWaitUntil:
+    visible:
+      id: banner-declined
+    timeout: 20000
+- assertVisible:
+    id: screen-welcome

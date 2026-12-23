@@ -1,0 +1,256 @@
+{
+  "httpStatus": 200,
+  "capturedAt": "2026-12-16T08:27:58.202Z",
+  "apiVersion": "v3.4",
+  "body": {
+    "code": "8410297115448",
+    "errors": [],
+    "product": {
+      "additives_tags": [],
+      "allergens_tags": [
+        "en:milk"
+      ],
+      "brands": "CORPORACION ALIMENTARIA PEÑASANTA.S.A.",
+      "categories_tags": [
+        "en:dairies",
+        "en:milks-liquid-and-powder",
+        "en:milks",
+        "en:whole-milks",
+        "en:cow-milks",
+        "en:lactose-free-milk"
+      ],
+      "code": "8410297115448",
+      "image_front_url": "https://images.openfoodfacts.org/images/products/841/029/711/5448/front_en.36.400.jpg",
+      "ingredients_non_nutritive_sweeteners_n": 0,
+      "ingredients_tags": [
+        "en:whole milk without lactose"
+      ],
+      "ingredients_text": "whole milk without lactose",
+      "ingredients_text_es": "Leche entera sin lactosa. Origen de la leche: España.",
+      "labels_tags": [
+        "en:fsc",
+        "en:fsc-mix",
+        "en:green-dot",
+        "en:no-lactose",
+        "en:Fsc-c014047"
+      ],
+      "nutriments": {
+        "added-sugars": 0,
+        "added-sugars_100g": 0,
+        "added-sugars_modifier": "~",
+        "added-sugars_serving": 0,
+        "added-sugars_unit": "g",
+        "added-sugars_value": 0,
+        "calcium": 0.00012,
+        "calcium_100g": 0.00012,
+        "calcium_serving": 0.00012,
+        "calcium_unit": "g",
+        "calcium_value": 0.00012,
+        "carbohydrates": 4.6,
+        "carbohydrates_100g": 4.6,
+        "carbohydrates_serving": 4.6,
+        "carbohydrates_unit": "g",
+        "carbohydrates_value": 4.6,
+        "energy": 264,
+        "energy-kcal": 63,
+        "energy-kcal_100g": 63,
+        "energy-kcal_serving": 63,
+        "energy-kcal_unit": "kcal",
+        "energy-kcal_value": 63,
+        "energy-kj": 264,
+        "energy-kj_100g": 264,
+        "energy-kj_serving": 264,
+        "energy-kj_unit": "kJ",
+        "energy-kj_value": 264,
+        "energy_100g": 264,
+        "energy_serving": 264,
+        "energy_unit": "kJ",
+        "energy_value": 264,
+        "fat": 3.6,
+        "fat_100g": 3.6,
+        "fat_serving": 3.6,
+        "fat_unit": "g",
+        "fat_value": 3.6,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "proteins": 3.1,
+        "proteins_100g": 3.1,
+        "proteins_serving": 3.1,
+        "proteins_unit": "g",
+        "proteins_value": 3.1,
+        "salt": 0.1,
+        "salt_100g": 0.1,
+        "salt_serving": 0.1,
+        "salt_unit": "g",
+        "salt_value": 0.1,
+        "saturated-fat": 2.4,
+        "saturated-fat_100g": 2.4,
+        "saturated-fat_serving": 2.4,
+        "saturated-fat_unit": "g",
+        "saturated-fat_value": 2.4,
+        "sodium": 0.04,
+        "sodium_100g": 0.04,
+        "sodium_serving": 0.04,
+        "sodium_unit": "g",
+        "sodium_value": 0.04,
+        "sugars": 4.6,
+        "sugars_100g": 4.6,
+        "sugars_serving": 4.6,
+        "sugars_unit": "g",
+        "sugars_value": 4.6
+      },
+      "nutriscore": {
+        "2021": {
+          "category_available": 1,
+          "data": {
+            "energy": 264,
+            "energy_points": 0,
+            "energy_value": 264,
+            "fiber": 0,
+            "fiber_points": 0,
+            "fiber_value": 0,
+            "fruits_vegetables_nuts_colza_walnut_olive_oils": 0,
+            "fruits_vegetables_nuts_colza_walnut_olive_oils_points": 0,
+            "fruits_vegetables_nuts_colza_walnut_olive_oils_value": 0,
+            "is_beverage": 0,
+            "is_cheese": 0,
+            "is_fat": 0,
+            "is_water": 0,
+            "negative_points": 3,
+            "negative_points_max": 0,
+            "positive_points": 1,
+            "positive_points_max": 0,
+            "proteins": 3.1,
+            "proteins_points": 1,
+            "proteins_value": 3.1,
+            "saturated_fat": 2.4,
+            "saturated_fat_points": 2,
+            "saturated_fat_value": 2.4,
+            "sodium": 40,
+            "sodium_points": 0,
+            "sodium_value": 40,
+            "sugars": 4.6,
+            "sugars_points": 1,
+            "sugars_value": 4.6
+          },
+          "estimated": 0,
+          "grade": "b",
+          "nutrients_available": 1,
+          "nutriscore_applicable": 1,
+          "nutriscore_computed": 1,
+          "preparation": "as_sold",
+          "score": 2
+        },
+        "2023": {
+          "category_available": 1,
+          "data": {
+            "components": {
+              "negative": [
+                {
+                  "id": "energy",
+                  "points": 5,
+                  "points_max": 10,
+                  "unit": "kJ",
+                  "value": 264
+                },
+                {
+                  "id": "sugars",
+                  "points": 3,
+                  "points_max": 10,
+                  "unit": "g",
+                  "value": 4.6
+                },
+                {
+                  "id": "saturated_fat",
+                  "points": 2,
+                  "points_max": 10,
+                  "unit": "g",
+                  "value": 2.4
+                },
+                {
+                  "id": "salt",
+                  "points": 0,
+                  "points_max": 20,
+                  "unit": "g",
+                  "value": 0.1
+                },
+                {
+                  "id": "non_nutritive_sweeteners",
+                  "points": 0,
+                  "points_max": 4,
+                  "unit": "number",
+                  "value": 0
+                }
+              ],
+              "positive": [
+                {
+                  "id": "proteins",
+                  "points": 7,
+                  "points_max": 7,
+                  "unit": "g",
+                  "value": 3.1
+                },
+                {
+                  "id": "fiber",
+                  "points": 0,
+                  "points_max": 5,
+                  "unit": "g",
+                  "value": null
+                },
+                {
+                  "id": "fruits_vegetables_legumes",
+                  "points": 0,
+                  "points_max": 6,
+                  "unit": "%",
+                  "value": 0
+                }
+              ]
+            },
+            "count_proteins": 1,
+            "count_proteins_reason": "beverage",
+            "is_beverage": 1,
+            "is_cheese": 0,
+            "is_fat_oil_nuts_seeds": 0,
+            "is_red_meat_product": 0,
+            "is_water": 0,
+            "negative_points": 10,
+            "negative_points_max": 54,
+            "positive_nutrients": [
+              "proteins",
+              "fiber",
+              "fruits_vegetables_legumes"
+            ],
+            "positive_points": 7,
+            "positive_points_max": 18
+          },
+          "estimated": 0,
+          "grade": "c",
+          "nutrients_available": 1,
+          "nutriscore_applicable": 1,
+          "nutriscore_computed": 1,
+          "preparation": "as_sold",
+          "score": 3
+        }
+      },
+      "nutriscore_grade": "c",
+      "nutriscore_score": 3,
+      "nutriscore_version": "2023",
+      "nutrition_data": "on",
+      "nutrition_data_per": "100ml",
+      "nutrition_data_prepared_per": "100g",
+      "product_name": "Asturiana leche sin lactosa entera",
+      "product_name_es": "Leche entera sin lactosa",
+      "product_quantity": 1000,
+      "product_quantity_unit": "ml",
+      "quantity": "1 l",
+      "traces_tags": []
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}

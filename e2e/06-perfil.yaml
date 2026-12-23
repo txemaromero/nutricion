@@ -1,0 +1,28 @@
+# (6) Edición del perfil.
+appId: com.nutricion.app
+---
+- runFlow: subflows/login.yaml
+- tapOn:
+    id: tab-profile
+- tapOn:
+    id: input-nombre
+- eraseText: 20
+- inputText: Carmen
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: btn-save-profile
+- tapOn:
+    id: btn-save-profile
+- scrollUntilVisible:
+    element:
+      id: profile-message
+    direction: UP
+- assertVisible:
+    id: profile-message
+- assertVisible: Datos actualizados\.
+- tapOn:
+    id: tab-home
+- assertVisible:
+    id: home-greeting
+    text: .*Carmen.*

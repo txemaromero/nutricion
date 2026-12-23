@@ -1,0 +1,30 @@
+# (5) Escaneo con entrada manual de un código conocido y comprobación del
+# veredicto. El producto está en la caché de Firestore (scripts/e2e-setup.ts):
+# no se consulta Open Food Facts.
+appId: com.nutricion.app
+---
+- runFlow: subflows/login.yaml
+- tapOn:
+    id: tab-scan
+- tapOn:
+    id: btn-manual
+- tapOn:
+    id: input-barcode
+- inputText: '3017620422003'
+- tapOn:
+    id: btn-manual-search
+- extendedWaitUntil:
+    visible:
+      id: scan-result
+    timeout: 20000
+- assertVisible:
+    id: result-name
+    text: Nutella
+- assertVisible:
+    id: result-verdict
+    text: .*No recomendado.*
+- tapOn: Ver detalle.*
+- extendedWaitUntil:
+    visible: Diabetes
+    timeout: 20000
+- assertVisible: .*Alto contenido en azúcares.*

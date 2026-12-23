@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Nutrición">
+  <!-- Placeholder logo: two interlaced loops. Original, simple artwork. -->
+  <g fill="none" stroke-width="9" stroke-linecap="round">
+    <ellipse cx="60" cy="60" rx="22" ry="44" transform="rotate(-32 60 60)" stroke="#1E5BD8" />
+    <ellipse cx="60" cy="60" rx="22" ry="44" transform="rotate(32 60 60)" stroke="#3A6E96" />
+  </g>
+</svg>

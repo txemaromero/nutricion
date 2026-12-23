@@ -1,0 +1,247 @@
+[
+  {
+    "id": "diabetes-limitar-azucares",
+    "conditionId": "diabetes",
+    "title": "Limita los azúcares",
+    "text": "Elige productos con menos de 5 g de azúcares por 100 g y evita bebidas azucaradas, zumos y bollería.",
+    "order": 1
+  },
+  {
+    "id": "diabetes-fibra",
+    "conditionId": "diabetes",
+    "title": "Prioriza la fibra",
+    "text": "Legumbres, verduras, fruta entera y cereales integrales hacen que la glucosa suba más despacio.",
+    "order": 2
+  },
+  {
+    "id": "diabetes-nutriscore",
+    "conditionId": "diabetes",
+    "title": "Fíjate en el Nutri-Score",
+    "text": "Los productos con Nutri-Score A o B suelen ser mejores opciones para el consumo diario.",
+    "order": 3
+  },
+  {
+    "id": "colesterol-grasas-saturadas",
+    "conditionId": "colesterol",
+    "title": "Reduce las grasas saturadas",
+    "text": "Limita embutidos, mantequilla, nata, bollería y quesos curados. Elige carnes magras y lácteos desnatados.",
+    "order": 1
+  },
+  {
+    "id": "colesterol-grasas-trans",
+    "conditionId": "colesterol",
+    "title": "Evita las grasas trans",
+    "text": "En la etiqueta, «aceites o grasas (parcialmente) hidrogenados» indican grasas trans, las más perjudiciales para el colesterol.",
+    "order": 2
+  },
+  {
+    "id": "colesterol-aceite-oliva",
+    "conditionId": "colesterol",
+    "title": "Usa aceite de oliva",
+    "text": "Cocina con aceite de oliva virgen extra y toma pescado azul y frutos secos naturales varias veces por semana.",
+    "order": 3
+  },
+  {
+    "id": "colesterol-nutriscore",
+    "conditionId": "colesterol",
+    "title": "Fíjate en el Nutri-Score",
+    "text": "Los productos con Nutri-Score A o B suelen tener menos grasas saturadas y azúcares.",
+    "order": 4
+  },
+  {
+    "id": "hipertension-reducir-sal",
+    "conditionId": "hipertension",
+    "title": "Reduce la sal",
+    "text": "Se recomienda tomar menos de 5 g de sal al día. Elige productos con menos de 0,3 g de sal por 100 g.",
+    "order": 1
+  },
+  {
+    "id": "hipertension-sal-oculta",
+    "conditionId": "hipertension",
+    "title": "Cuidado con la sal oculta",
+    "text": "Embutidos, quesos curados, aperitivos salados, salsas y platos preparados aportan mucha sal aunque no lo parezca.",
+    "order": 2
+  },
+  {
+    "id": "hipertension-especias",
+    "conditionId": "hipertension",
+    "title": "Sazona con especias",
+    "text": "Sustituye la sal por hierbas aromáticas, especias, ajo o limón.",
+    "order": 3
+  },
+  {
+    "id": "hipertension-nutriscore",
+    "conditionId": "hipertension",
+    "title": "Fíjate en el Nutri-Score",
+    "text": "Los productos con Nutri-Score A o B suelen tener menos sal.",
+    "order": 4
+  },
+  {
+    "id": "cefalea-evitar-alcohol",
+    "conditionId": "cefalea",
+    "title": "Evita el alcohol",
+    "text": "El alcohol, sobre todo el vino tinto, es un desencadenante frecuente del dolor de cabeza.",
+    "order": 1
+  },
+  {
+    "id": "cefalea-aditivos",
+    "conditionId": "cefalea",
+    "title": "Vigila algunos aditivos",
+    "text": "En personas sensibles, el glutamato (E-621) y el aspartamo (E-951) pueden desencadenar cefaleas.",
+    "order": 2
+  },
+  {
+    "id": "cefalea-cafeina",
+    "conditionId": "cefalea",
+    "title": "Modera la cafeína",
+    "text": "Tanto el exceso de cafeína como dejarla de golpe pueden provocar dolor de cabeza.",
+    "order": 3
+  },
+  {
+    "id": "cefalea-hidratacion",
+    "conditionId": "cefalea",
+    "title": "Bebe agua y no te saltes comidas",
+    "text": "La deshidratación y los ayunos largos son desencadenantes habituales.",
+    "order": 4
+  },
+  {
+    "id": "ansiedad-evitar-alcohol",
+    "conditionId": "ansiedad-cronica",
+    "title": "Evita el alcohol",
+    "text": "Aunque parezca relajar, el alcohol empeora la ansiedad y la calidad del sueño.",
+    "order": 1
+  },
+  {
+    "id": "ansiedad-cafeina",
+    "conditionId": "ansiedad-cronica",
+    "title": "Reduce la cafeína",
+    "text": "Café, té, refrescos de cola y bebidas energéticas pueden aumentar el nerviosismo y las palpitaciones.",
+    "order": 2
+  },
+  {
+    "id": "ansiedad-azucares",
+    "conditionId": "ansiedad-cronica",
+    "title": "Evita los picos de azúcar",
+    "text": "Los productos muy azucarados provocan subidas y bajadas de energía que pueden aumentar la inquietud.",
+    "order": 3
+  },
+  {
+    "id": "alergia-leche-etiqueta",
+    "conditionId": "alergia-leche",
+    "title": "Lee siempre la etiqueta",
+    "text": "La leche puede aparecer como lactosa, caseína, suero lácteo, mantequilla o nata.",
+    "order": 1
+  },
+  {
+    "id": "alergia-leche-trazas",
+    "conditionId": "alergia-leche",
+    "title": "Atención a las trazas",
+    "text": "«Puede contener leche» indica riesgo de contaminación cruzada. Consulta con tu alergólogo si debes evitarlo.",
+    "order": 2
+  },
+  {
+    "id": "alergia-huevo-etiqueta",
+    "conditionId": "alergia-huevo",
+    "title": "Lee siempre la etiqueta",
+    "text": "El huevo puede aparecer como albúmina, ovoalbúmina, lisozima (E-1105) o lecitina de huevo.",
+    "order": 1
+  },
+  {
+    "id": "alergia-huevo-trazas",
+    "conditionId": "alergia-huevo",
+    "title": "Atención a las trazas",
+    "text": "Bollería, pasta fresca, salsas y rebozados suelen contener huevo o trazas de huevo.",
+    "order": 2
+  },
+  {
+    "id": "alergia-marisco-pescado-etiqueta",
+    "conditionId": "alergia-marisco-pescado",
+    "title": "Revisa caldos y salsas",
+    "text": "Caldos, sopas, salsas, surimi y platos preparados pueden contener pescado o marisco.",
+    "order": 1
+  },
+  {
+    "id": "alergia-marisco-pescado-trazas",
+    "conditionId": "alergia-marisco-pescado",
+    "title": "Atención a las trazas",
+    "text": "«Puede contener pescado o crustáceos» indica riesgo de contaminación cruzada en la fábrica.",
+    "order": 2
+  },
+  {
+    "id": "alergia-frutos-secos-etiqueta",
+    "conditionId": "alergia-frutos-secos-legumbres-cereales",
+    "title": "Revisa la etiqueta",
+    "text": "Frutos secos, cacahuete, soja, altramuz y sésamo aparecen a menudo en bollería, cereales de desayuno, panes y salsas.",
+    "order": 1
+  },
+  {
+    "id": "alergia-frutos-secos-trazas",
+    "conditionId": "alergia-frutos-secos-legumbres-cereales",
+    "title": "Atención a las trazas",
+    "text": "Las trazas de frutos secos son frecuentes en chocolates, galletas y helados.",
+    "order": 2
+  },
+  {
+    "id": "alergia-verduras-frutas-etiqueta",
+    "conditionId": "alergia-verduras-frutas",
+    "title": "Apio y mostaza",
+    "text": "El apio y la mostaza son alérgenos de declaración obligatoria: suelen estar en caldos, salsas, aliños y embutidos.",
+    "order": 1
+  },
+  {
+    "id": "alergia-verduras-frutas-trazas",
+    "conditionId": "alergia-verduras-frutas",
+    "title": "Atención a las trazas",
+    "text": "Revisa la mención «puede contener» en especias, sopas y platos preparados.",
+    "order": 2
+  },
+  {
+    "id": "gluten-sello",
+    "conditionId": "gluten",
+    "title": "Busca el sello sin gluten",
+    "text": "La espiga barrada o la mención «sin gluten» garantizan menos de 20 mg de gluten por kilo.",
+    "order": 1
+  },
+  {
+    "id": "gluten-trazas",
+    "conditionId": "gluten",
+    "title": "Atención a las trazas",
+    "text": "Evita los productos que indiquen «puede contener gluten» o «trazas de trigo».",
+    "order": 2
+  },
+  {
+    "id": "gluten-contaminacion",
+    "conditionId": "gluten",
+    "title": "Evita la contaminación en casa",
+    "text": "Usa utensilios, tostadora y superficies separados para los alimentos sin gluten.",
+    "order": 3
+  },
+  {
+    "id": "lactosa-sin-lactosa",
+    "conditionId": "lactosa",
+    "title": "Elige versiones sin lactosa",
+    "text": "La leche, los yogures y los quesos «sin lactosa» mantienen el calcio sin las molestias digestivas.",
+    "order": 1
+  },
+  {
+    "id": "lactosa-quesos-curados",
+    "conditionId": "lactosa",
+    "title": "Quesos curados",
+    "text": "Los quesos muy curados tienen muy poca lactosa y suelen tolerarse mejor.",
+    "order": 2
+  },
+  {
+    "id": "general-poco-procesados",
+    "conditionId": "general",
+    "title": "Prioriza alimentos poco procesados",
+    "text": "Los ultraprocesados (NOVA 4) suelen tener más azúcar, sal, grasas y aditivos. Elige alimentos frescos y sencillos.",
+    "order": 1
+  },
+  {
+    "id": "general-leer-etiqueta",
+    "conditionId": "general",
+    "title": "Compara por 100 g",
+    "text": "Compara la información nutricional por 100 g para elegir la opción más saludable.",
+    "order": 2
+  }
+]

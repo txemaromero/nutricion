@@ -1,0 +1,43 @@
+# Fills and sends the registration form with a new random email.
+appId: com.nutricion.app
+---
+- tapOn:
+    id: btn-go-register
+- tapOn:
+    id: input-nombre
+- inputText: Marta
+- hideKeyboard
+- tapOn:
+    id: input-apellidos
+- inputText: Prueba Registro
+- hideKeyboard
+- tapOn:
+    id: input-email
+- inputRandomEmail
+- hideKeyboard
+- tapOn:
+    id: input-password
+- inputText: Segura-E2e-2026
+- hideKeyboard
+# Date picker of the system: accept the proposed date (1 Jan 1960).
+- scrollUntilVisible:
+    element:
+      id: input-fecha
+- tapOn:
+    id: input-fecha
+- tapOn:
+    id: android:id/button1
+- scrollUntilVisible:
+    element:
+      id: radio-genero-femenino
+- tapOn:
+    id: radio-genero-femenino
+- scrollUntilVisible:
+    element:
+      id: btn-register
+- tapOn:
+    id: btn-register
+- extendedWaitUntil:
+    visible:
+      id: screen-privacy
+    timeout: 30000

@@ -1,0 +1,19 @@
+{
+  "name": "nutricion-functions",
+  "private": true,
+  "description": "Cloud Functions de Nutrición (caché compartida de Open Food Facts, registro de productos nuevos y copia periódica de las alertas de AESAN)",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=lib/index.js --tsconfig=../tsconfig.json --external:firebase-functions --external:firebase-functions/* --external:firebase-admin --external:firebase-admin/* --log-level=warning"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

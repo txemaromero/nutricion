@@ -1,0 +1,31 @@
+# (1) Registro completo con aceptación de la política.
+appId: com.nutricion.app
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/register-form.yaml
+- scrollUntilVisible:
+    element:
+      id: btn-privacy-accept
+- tapOn:
+    id: btn-privacy-accept
+# The registration form already has every personal field, so the
+# onboarding goes straight from the policy to the conditions.
+- extendedWaitUntil:
+    visible:
+      id: screen-conditions
+    timeout: 20000
+- tapOn:
+    id: condition-diabetes
+- assertVisible:
+    id: condition-diabetes
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: btn-save-conditions
+- tapOn:
+    id: btn-save-conditions
+- extendedWaitUntil:
+    visible:
+      id: home-greeting
+      text: .*Marta.*
+    timeout: 20000

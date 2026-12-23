@@ -1,0 +1,84 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+# Cypress (web E2E) output
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files (secrets: never commit)
+.env
+.env*.local
+
+# Firebase native config files (secrets: never commit)
+google-services.json
+GoogleService-Info.plist
+
+# Firebase tooling
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+.firebase/
+emulator-data/
+firebase-export-*/
+
+# Cloud Functions: dependencies, build output and parameters (contact email)
+functions/node_modules/
+functions/lib/
+functions/.env
+functions/.env.*
+!functions/.env.example
+
+# Local native modules: Gradle build output
+modules/*/android/build/
+modules/*/android/.cxx/
+modules/*/android/.gradle/
+
+# Service account keys for the seed script
+service-account*.json
+
+# Tests
+coverage/
+
+# Builds
+*.apk
+*.aab
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android

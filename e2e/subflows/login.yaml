@@ -1,0 +1,23 @@
+# Signs in with the account created by scripts/e2e-setup.ts.
+appId: com.nutricion.app
+env:
+  E2E_EMAIL: e2e@nutricion.test
+  E2E_PASSWORD: Segura-E2e-2026
+---
+- runFlow: launch.yaml
+- tapOn:
+    id: btn-go-login
+- tapOn:
+    id: input-email
+- inputText: ${E2E_EMAIL}
+- hideKeyboard
+- tapOn:
+    id: input-password
+- inputText: ${E2E_PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: btn-login
+- extendedWaitUntil:
+    visible:
+      id: screen-home
+    timeout: 30000

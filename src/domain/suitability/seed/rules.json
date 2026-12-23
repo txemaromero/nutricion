@@ -1,0 +1,360 @@
+[
+  {
+    "id": "diabetes-azucar-alto",
+    "conditionId": "diabetes",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "nutriments.sugars100g", "op": ">", "value": 22.5 },
+    "reason": "Alto contenido en azúcares (más de 22,5 g por 100 g)",
+    "recommendationId": "diabetes-limitar-azucares",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "diabetes-azucar-medio",
+    "conditionId": "diabetes",
+    "verdict": "PRECAUCION",
+    "when": { "field": "nutriments.sugars100g", "op": ">", "value": 5 },
+    "reason": "Contenido moderado de azúcares (más de 5 g por 100 g)",
+    "recommendationId": "diabetes-limitar-azucares",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "diabetes-nutriscore",
+    "conditionId": "diabetes",
+    "verdict": "PRECAUCION",
+    "when": {
+      "all": [
+        { "field": "nutriScore.grade", "op": "exists" },
+        { "field": "nutriScore.grade", "op": "in", "value": ["d", "e"] }
+      ]
+    },
+    "reason": "Nutri-Score D o E: baja calidad nutricional",
+    "recommendationId": "diabetes-nutriscore",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "colesterol-saturadas-alto",
+    "conditionId": "colesterol",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "nutriments.saturatedFat100g", "op": ">", "value": 5 },
+    "reason": "Alto contenido en grasas saturadas (más de 5 g por 100 g)",
+    "recommendationId": "colesterol-grasas-saturadas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "colesterol-grasas-trans",
+    "conditionId": "colesterol",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "containsHydrogenatedFat", "op": "==", "value": true },
+    "reason": "Contiene grasas trans o aceites hidrogenados",
+    "recommendationId": "colesterol-grasas-trans",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "colesterol-saturadas-medio",
+    "conditionId": "colesterol",
+    "verdict": "PRECAUCION",
+    "when": { "field": "nutriments.saturatedFat100g", "op": ">", "value": 1.5 },
+    "reason": "Contenido moderado de grasas saturadas (más de 1,5 g por 100 g)",
+    "recommendationId": "colesterol-grasas-saturadas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "colesterol-nutriscore",
+    "conditionId": "colesterol",
+    "verdict": "PRECAUCION",
+    "when": {
+      "all": [
+        { "field": "nutriScore.grade", "op": "exists" },
+        { "field": "nutriScore.grade", "op": "in", "value": ["d", "e"] }
+      ]
+    },
+    "reason": "Nutri-Score D o E: baja calidad nutricional",
+    "recommendationId": "colesterol-nutriscore",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "hipertension-sal-alta",
+    "conditionId": "hipertension",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "nutriments.salt100g", "op": ">", "value": 1.5 },
+    "reason": "Alto contenido en sal (más de 1,5 g por 100 g)",
+    "recommendationId": "hipertension-reducir-sal",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "hipertension-sal-media",
+    "conditionId": "hipertension",
+    "verdict": "PRECAUCION",
+    "when": { "field": "nutriments.salt100g", "op": ">", "value": 0.3 },
+    "reason": "Contenido moderado de sal (más de 0,3 g por 100 g)",
+    "recommendationId": "hipertension-reducir-sal",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "hipertension-nutriscore",
+    "conditionId": "hipertension",
+    "verdict": "PRECAUCION",
+    "when": {
+      "all": [
+        { "field": "nutriScore.grade", "op": "exists" },
+        { "field": "nutriScore.grade", "op": "in", "value": ["d", "e"] }
+      ]
+    },
+    "reason": "Nutri-Score D o E: baja calidad nutricional",
+    "recommendationId": "hipertension-nutriscore",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "cefalea-alcohol",
+    "conditionId": "cefalea",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "containsAlcohol", "op": "==", "value": true },
+    "reason": "Contiene alcohol",
+    "recommendationId": "cefalea-evitar-alcohol",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "cefalea-glutamato",
+    "conditionId": "cefalea",
+    "verdict": "PRECAUCION",
+    "when": { "field": "additives", "op": "includesAny", "value": ["en:e621"] },
+    "reason": "Contiene glutamato monosódico (E-621)",
+    "recommendationId": "cefalea-aditivos",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "cefalea-aspartamo",
+    "conditionId": "cefalea",
+    "verdict": "PRECAUCION",
+    "when": { "field": "additives", "op": "includesAny", "value": ["en:e951"] },
+    "reason": "Contiene aspartamo (E-951)",
+    "recommendationId": "cefalea-aditivos",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "cefalea-cafeina",
+    "conditionId": "cefalea",
+    "verdict": "PRECAUCION",
+    "when": { "field": "containsCaffeine", "op": "==", "value": true },
+    "reason": "Contiene cafeína",
+    "recommendationId": "cefalea-cafeina",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "ansiedad-alcohol",
+    "conditionId": "ansiedad-cronica",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "containsAlcohol", "op": "==", "value": true },
+    "reason": "Contiene alcohol",
+    "recommendationId": "ansiedad-evitar-alcohol",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "ansiedad-cafeina",
+    "conditionId": "ansiedad-cronica",
+    "verdict": "PRECAUCION",
+    "when": { "field": "containsCaffeine", "op": "==", "value": true },
+    "reason": "Contiene cafeína",
+    "recommendationId": "ansiedad-cafeina",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "ansiedad-azucar",
+    "conditionId": "ansiedad-cronica",
+    "verdict": "PRECAUCION",
+    "when": { "field": "nutriments.sugars100g", "op": ">", "value": 22.5 },
+    "reason": "Alto contenido en azúcares (más de 22,5 g por 100 g)",
+    "recommendationId": "ansiedad-azucares",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-leche-alergeno",
+    "conditionId": "alergia-leche",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "allergens", "op": "includesAny", "value": ["en:milk"] },
+    "reason": "Contiene leche",
+    "recommendationId": "alergia-leche-etiqueta",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-leche-trazas",
+    "conditionId": "alergia-leche",
+    "verdict": "PRECAUCION",
+    "when": { "field": "traces", "op": "includesAny", "value": ["en:milk"] },
+    "reason": "Puede contener trazas de leche",
+    "recommendationId": "alergia-leche-trazas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-huevo-alergeno",
+    "conditionId": "alergia-huevo",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "allergens", "op": "includesAny", "value": ["en:eggs"] },
+    "reason": "Contiene huevo",
+    "recommendationId": "alergia-huevo-etiqueta",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-huevo-trazas",
+    "conditionId": "alergia-huevo",
+    "verdict": "PRECAUCION",
+    "when": { "field": "traces", "op": "includesAny", "value": ["en:eggs"] },
+    "reason": "Puede contener trazas de huevo",
+    "recommendationId": "alergia-huevo-trazas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-marisco-pescado-alergeno",
+    "conditionId": "alergia-marisco-pescado",
+    "verdict": "NO_RECOMENDADO",
+    "when": {
+      "field": "allergens",
+      "op": "includesAny",
+      "value": ["en:fish", "en:crustaceans", "en:molluscs"]
+    },
+    "reason": "Contiene pescado, crustáceos o moluscos",
+    "recommendationId": "alergia-marisco-pescado-etiqueta",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-marisco-pescado-trazas",
+    "conditionId": "alergia-marisco-pescado",
+    "verdict": "PRECAUCION",
+    "when": {
+      "field": "traces",
+      "op": "includesAny",
+      "value": ["en:fish", "en:crustaceans", "en:molluscs"]
+    },
+    "reason": "Puede contener trazas de pescado, crustáceos o moluscos",
+    "recommendationId": "alergia-marisco-pescado-trazas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-frutos-secos-alergeno",
+    "conditionId": "alergia-frutos-secos-legumbres-cereales",
+    "verdict": "NO_RECOMENDADO",
+    "when": {
+      "field": "allergens",
+      "op": "includesAny",
+      "value": ["en:nuts", "en:peanuts", "en:soybeans", "en:lupin", "en:sesame-seeds"]
+    },
+    "reason": "Contiene frutos secos, cacahuete, soja, altramuz o sésamo",
+    "recommendationId": "alergia-frutos-secos-etiqueta",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-frutos-secos-trazas",
+    "conditionId": "alergia-frutos-secos-legumbres-cereales",
+    "verdict": "PRECAUCION",
+    "when": {
+      "field": "traces",
+      "op": "includesAny",
+      "value": ["en:nuts", "en:peanuts", "en:soybeans", "en:lupin", "en:sesame-seeds"]
+    },
+    "reason": "Puede contener trazas de frutos secos, cacahuete, soja, altramuz o sésamo",
+    "recommendationId": "alergia-frutos-secos-trazas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-verduras-frutas-alergeno",
+    "conditionId": "alergia-verduras-frutas",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "allergens", "op": "includesAny", "value": ["en:celery", "en:mustard"] },
+    "reason": "Contiene apio o mostaza",
+    "recommendationId": "alergia-verduras-frutas-etiqueta",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "alergia-verduras-frutas-trazas",
+    "conditionId": "alergia-verduras-frutas",
+    "verdict": "PRECAUCION",
+    "when": { "field": "traces", "op": "includesAny", "value": ["en:celery", "en:mustard"] },
+    "reason": "Puede contener trazas de apio o mostaza",
+    "recommendationId": "alergia-verduras-frutas-trazas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "gluten-alergeno",
+    "conditionId": "gluten",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "allergens", "op": "includesAny", "value": ["en:gluten"] },
+    "unless": { "field": "labels", "op": "includesAny", "value": ["en:no-gluten"] },
+    "reason": "Contiene gluten",
+    "recommendationId": "gluten-sello",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "gluten-trazas",
+    "conditionId": "gluten",
+    "verdict": "PRECAUCION",
+    "when": { "field": "traces", "op": "includesAny", "value": ["en:gluten"] },
+    "reason": "Puede contener trazas de gluten",
+    "recommendationId": "gluten-trazas",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "lactosa-alergeno",
+    "conditionId": "lactosa",
+    "verdict": "NO_RECOMENDADO",
+    "when": { "field": "allergens", "op": "includesAny", "value": ["en:milk"] },
+    "unless": { "field": "labels", "op": "includesAny", "value": ["en:no-lactose"] },
+    "reason": "Contiene leche (lactosa)",
+    "recommendationId": "lactosa-sin-lactosa",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "lactosa-trazas",
+    "conditionId": "lactosa",
+    "verdict": "PRECAUCION",
+    "when": { "field": "traces", "op": "includesAny", "value": ["en:milk"] },
+    "reason": "Puede contener trazas de leche (lactosa)",
+    "recommendationId": "lactosa-sin-lactosa",
+    "active": true,
+    "version": 1
+  },
+  {
+    "id": "general-ultraprocesado",
+    "conditionId": "general",
+    "verdict": "PRECAUCION",
+    "when": {
+      "all": [
+        { "field": "novaGroup", "op": "exists" },
+        { "field": "novaGroup", "op": "==", "value": 4 }
+      ]
+    },
+    "reason": "Producto ultraprocesado (NOVA 4)",
+    "recommendationId": "general-poco-procesados",
+    "active": true,
+    "version": 1
+  }
+]

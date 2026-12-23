@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+functions/lib/
+android/
+ios/
+package-lock.json
+src/**/__fixtures__/**

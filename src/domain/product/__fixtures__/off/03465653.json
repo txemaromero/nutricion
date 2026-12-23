@@ -1,0 +1,83 @@
+{
+  "httpStatus": 200,
+  "capturedAt": "2026-12-16T08:28:07.448Z",
+  "apiVersion": "v3.4",
+  "body": {
+    "code": "03465653",
+    "errors": [],
+    "product": {
+      "allergens_tags": [],
+      "brands": "damm",
+      "categories_tags": [
+        "en:beverages-and-beverages-preparations",
+        "en:beverages",
+        "en:alcoholic-beverages",
+        "en:beers"
+      ],
+      "code": "03465653",
+      "image_front_url": "https://images.openfoodfacts.org/images/products/000/000/346/5653/front_es.3.400.jpg",
+      "ingredients_text": "",
+      "ingredients_text_es": "",
+      "labels_tags": [],
+      "nutriscore": {
+        "2021": {
+          "category_available": 1,
+          "data": {
+            "energy": null,
+            "fiber": 0,
+            "fruits_vegetables_nuts_colza_walnut_olive_oils": 0,
+            "is_beverage": 1,
+            "is_cheese": 0,
+            "is_fat": 0,
+            "is_water": 0,
+            "proteins": null,
+            "saturated_fat": null,
+            "sodium": null,
+            "sugars": null
+          },
+          "grade": "not-applicable",
+          "not_applicable_category": "en:alcoholic-beverages",
+          "nutrients_available": 0,
+          "nutriscore_applicable": 0,
+          "nutriscore_computed": 0
+        },
+        "2023": {
+          "category_available": 1,
+          "data": {
+            "energy": null,
+            "fiber": null,
+            "fruits_vegetables_legumes": null,
+            "is_beverage": 1,
+            "is_cheese": 0,
+            "is_fat_oil_nuts_seeds": 0,
+            "is_red_meat_product": 0,
+            "is_water": 0,
+            "non_nutritive_sweeteners": null,
+            "proteins": null,
+            "salt": null,
+            "saturated_fat": null,
+            "sugars": null
+          },
+          "grade": "not-applicable",
+          "not_applicable_category": "en:alcoholic-beverages",
+          "nutrients_available": 0,
+          "nutriscore_applicable": 0,
+          "nutriscore_computed": 0
+        }
+      },
+      "nutriscore_grade": "not-applicable",
+      "nutriscore_version": "2023",
+      "product_name": "Cerveza",
+      "product_name_es": "Cerveza",
+      "quantity": "",
+      "traces_tags": []
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}

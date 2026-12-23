@@ -1,0 +1,30 @@
+# (7) Alertas alimentarias (D-33): the AESAN alerts loaded by
+# scripts/e2e-setup.ts. The account has diabetes, so it gets the two
+# general alerts. Opening them leaves no new alerts on Home.
+appId: com.nutricion.app
+---
+- runFlow: subflows/login.yaml
+- extendedWaitUntil:
+    visible:
+      id: banner-alerts
+    timeout: 30000
+- assertVisible: '.*Hay 2 alertas alimentarias nuevas.*'
+- tapOn:
+    id: btn-home-alerts
+- extendedWaitUntil:
+    visible:
+      id: screen-alerts
+    timeout: 15000
+- scrollUntilVisible:
+    element: '.*Listeria monocytogenes.*'
+    centerElement: true
+    timeout: 30000
+- assertVisible:
+    id: alert-2026_81
+- back
+- extendedWaitUntil:
+    visible:
+      id: card-alerts
+    timeout: 15000
+- assertNotVisible:
+    id: banner-alerts

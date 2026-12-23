@@ -1,0 +1,15 @@
+# Maestro workspace: the six tasks of the prototype's user test, plus the
+# food alerts (D-33). Subflows in subflows/ are not run
+# on their own.
+flows:
+  - '*.yaml'
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - 01-registro
+    - 02-declinar-politica
+    - 03-login-recuperacion
+    - 04-patologias
+    - 05-escaneo
+    - 06-perfil
+    - 07-alertas

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ansiedad-cronica",
+    "name": "Ansiedad crónica",
+    "type": "disease",
+    "description": "Se señalan el alcohol, la cafeína y los productos muy azucarados.",
+    "order": 10,
+    "active": true
+  },
+  {
+    "id": "cefalea",
+    "name": "Cefalea",
+    "type": "disease",
+    "description": "Se señalan el alcohol, la cafeína y aditivos como el glutamato y el aspartamo.",
+    "order": 20,
+    "active": true
+  },
+  {
+    "id": "colesterol",
+    "name": "Colesterol",
+    "type": "disease",
+    "description": "Se evalúan las grasas saturadas, las grasas trans y el Nutri-Score.",
+    "order": 30,
+    "active": true
+  },
+  {
+    "id": "diabetes",
+    "name": "Diabetes",
+    "type": "disease",
+    "description": "Se evalúan los azúcares y el Nutri-Score.",
+    "order": 40,
+    "active": true
+  },
+  {
+    "id": "hipertension",
+    "name": "Hipertensión",
+    "type": "disease",
+    "description": "Se evalúan la sal y el Nutri-Score.",
+    "order": 50,
+    "active": true
+  },
+  {
+    "id": "alergia-leche",
+    "name": "Alergia a la leche",
+    "type": "allergy",
+    "description": "Se señalan la leche y sus trazas.",
+    "order": 110,
+    "active": true
+  },
+  {
+    "id": "alergia-huevo",
+    "name": "Alergia al huevo",
+    "type": "allergy",
+    "description": "Se señalan el huevo y sus trazas.",
+    "order": 120,
+    "active": true
+  },
+  {
+    "id": "alergia-marisco-pescado",
+    "name": "Alergia al marisco y al pescado",
+    "type": "allergy",
+    "description": "Se señalan el pescado, los crustáceos, los moluscos y sus trazas.",
+    "order": 130,
+    "active": true
+  },
+  {
+    "id": "alergia-frutos-secos-legumbres-cereales",
+    "name": "Alergia a frutos secos, legumbres y cereales",
+    "type": "allergy",
+    "description": "Se señalan frutos secos, cacahuete, soja, altramuz, sésamo y sus trazas.",
+    "order": 140,
+    "active": true
+  },
+  {
+    "id": "alergia-verduras-frutas",
+    "name": "Alergia a verduras y frutas",
+    "type": "allergy",
+    "description": "Se señalan el apio, la mostaza y sus trazas.",
+    "order": 150,
+    "active": true
+  },
+  {
+    "id": "gluten",
+    "name": "Gluten",
+    "type": "intolerance",
+    "description": "Celiaquía o sensibilidad al gluten: se señalan el gluten y sus trazas, salvo productos etiquetados sin gluten.",
+    "order": 160,
+    "active": true
+  },
+  {
+    "id": "lactosa",
+    "name": "Lactosa",
+    "type": "intolerance",
+    "description": "Se señala la leche, salvo productos etiquetados sin lactosa.",
+    "order": 170,
+    "active": true
+  },
+  {
+    "id": "general",
+    "name": "Recomendaciones generales",
+    "type": "general",
+    "description": "Se aplica a todos los usuarios: señala los productos ultraprocesados.",
+    "order": 900,
+    "active": true
+  }
+]

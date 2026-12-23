@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// Storage rules: images only, 5 MB max.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Profile photos: private to their owner.
+    match /avatars/{uid}/{file=**} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && validImage();
+    }
+
+    // Front photo of a product registered by a user (D-28): any signed-in
+    // user may upload it, but only while the barcode has no product yet. Once
+    // registered (or cached from Open Food Facts) it can no longer be
+    // replaced. The registerProduct function accepts only this file's URL.
+    match /products/{barcode}/front.jpg {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && barcode.matches('^[0-9]{8,14}$') && validImage()
+        && !firestore.exists(/databases/(default)/documents/products/$(barcode));
+      allow delete: if false;
+    }
+  }
+}

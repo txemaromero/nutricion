@@ -1,0 +1,36 @@
+# (3) Login con email y recuperación de contraseña.
+appId: com.nutricion.app
+env:
+  E2E_EMAIL: e2e@nutricion.test
+  E2E_PASSWORD: Segura-E2e-2026
+---
+- runFlow: subflows/launch.yaml
+- tapOn:
+    id: btn-go-login
+- tapOn:
+    id: input-email
+- inputText: ${E2E_EMAIL}
+- hideKeyboard
+# With the email written, the link is sent straight away.
+- scrollUntilVisible:
+    element:
+      id: btn-forgot
+- tapOn:
+    id: btn-forgot
+- extendedWaitUntil:
+    visible:
+      id: login-info
+    timeout: 20000
+- assertVisible:
+    text: .*${E2E_EMAIL}.*
+- tapOn:
+    id: input-password
+- inputText: ${E2E_PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: btn-login
+- extendedWaitUntil:
+    visible:
+      id: home-greeting
+      text: .*Elena.*
+    timeout: 30000

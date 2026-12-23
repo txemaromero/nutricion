@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.nutricionappcheck'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.nutricionappcheck"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // Firebase Android BoM (December 2026) and the Play Integrity provider.
+  implementation platform('com.google.firebase:firebase-bom:35.3.0')
+  implementation 'com.google.firebase:firebase-appcheck-playintegrity'
+}

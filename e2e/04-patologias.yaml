@@ -1,0 +1,76 @@
+# (4) Marcar y desmarcar patologías desde el perfil.
+appId: com.nutricion.app
+---
+- runFlow: subflows/login.yaml
+- tapOn:
+    id: tab-profile
+- scrollUntilVisible:
+    element:
+      id: btn-edit-conditions
+- tapOn:
+    id: btn-edit-conditions
+- extendedWaitUntil:
+    visible:
+      id: screen-conditions
+    timeout: 20000
+- assertVisible:
+    id: condition-diabetes
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: condition-hipertension
+- assertVisible:
+    id: condition-hipertension
+    checked: false
+# Mark hypertension and save.
+- tapOn:
+    id: condition-hipertension
+- assertVisible:
+    id: condition-hipertension
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: btn-save-conditions
+- tapOn:
+    id: btn-save-conditions
+- extendedWaitUntil:
+    visible:
+      id: screen-profile
+    timeout: 20000
+# Reopen: it is saved. Unmark it and save again.
+- scrollUntilVisible:
+    element:
+      id: btn-edit-conditions
+- tapOn:
+    id: btn-edit-conditions
+- scrollUntilVisible:
+    element:
+      id: condition-hipertension
+- assertVisible:
+    id: condition-hipertension
+    checked: true
+- tapOn:
+    id: condition-hipertension
+- scrollUntilVisible:
+    element:
+      id: btn-save-conditions
+- tapOn:
+    id: btn-save-conditions
+- extendedWaitUntil:
+    visible:
+      id: screen-profile
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: btn-edit-conditions
+- tapOn:
+    id: btn-edit-conditions
+- scrollUntilVisible:
+    element:
+      id: condition-hipertension
+- assertVisible:
+    id: condition-hipertension
+    checked: false
+- assertVisible:
+    id: condition-diabetes
+    checked: true

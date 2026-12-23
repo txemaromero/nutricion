@@ -1,0 +1,19 @@
+{
+  "httpStatus": 200,
+  "capturedAt": "2026-12-16T08:28:30.604Z",
+  "apiVersion": "v3.4",
+  "body": {
+    "code": "5999999999992",
+    "errors": [],
+    "product": {
+      "code": "5999999999992"
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}

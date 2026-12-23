@@ -1,0 +1,39 @@
+# Starts the app signed out and with no saved data. The development build
+# forgets the Metro URL when its data is cleared, so the bundle is opened
+# with the dev client's deep link (Metro on the host = 10.0.2.2 for the AVD).
+appId: com.nutricion.app
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+# On a slow machine (the CI runner) Android may show "… isn't responding"
+# over the app: let it go on.
+- runFlow:
+    when:
+      visible: '.*isn.t responding.*'
+    commands:
+      - tapOn: 'Wait'
+# The link only works once the launcher is up.
+- extendedWaitUntil:
+    visible: 'DEVELOPMENT SERVERS'
+    timeout: 60000
+- openLink: exp+nutricion://expo-development-client/?url=http%3A%2F%2F10.0.2.2%3A8081
+# The first load of a cleared dev client opens its menu: close it.
+- extendedWaitUntil:
+    visible:
+      text: 'Reload|Continue|.*Bienvenido.*'
+    timeout: 90000
+- runFlow:
+    when:
+      visible: 'Continue'
+    commands:
+      - tapOn: 'Continue'
+- runFlow:
+    when:
+      visible: 'Reload'
+    commands:
+      - back
+- extendedWaitUntil:
+    visible:
+      id: screen-welcome
+    timeout: 30000
